@@ -1,108 +1,36 @@
-# Space Station Silicon Valley: Recompiled
+# Space Station Silicon Valley: Recompiled — Any Animal & HD Textures
 
-This branch adds an in-game animal selector and an optional RT64 conversion of JappaWakka’s HD texture pack. See the [add-on installation and build guide](community-addons/README.md).
-Space Station Silicon Valley: Recompiled is a project that uses [N64: Recompiled](https://github.com/N64Recomp/N64Recomp) to **statically recompile** Space Station Silicon Valley into a native port with many new features, enhancements, and extensive mod support. This project uses [RT64](https://github.com/rt64/rt64) as the rendering engine to provide graphical enhancements.
+Press **Start** during a level to choose from **62 animals and forms**, including animals from other biomes. You can also install an optional RT64 conversion of JappaWakka’s HD texture pack. The two add-ons can be enabled independently in the stock PC port.
 
-### Check out the latest release in this repository's Releases section.
+The packages were verified with the **Linux x86-64 v0.2.0 release** of Space Station Silicon Valley: Recompiled. Bring your own **North American (US) 1.0 ROM**. The European ROM and US Rev 1 are incompatible. The downloads contain the add-ons only.
 
-### **This repository and its releases do not contain game assets. The original game is required to build or run this project.**
+## Install
 
-## Table of Contents
-* [System Requirements](#system-requirements)
-* [Features](#features)
-  * [Plug and Play](#plug-and-play)
-  * [Faithful Audio](#faithful-audio)
-  * [Easy-to-Use Menus](#easy-to-use-menus)
-  * [High Framerate Support](#high-framerate-support)
-  * [Low Input Lag](#low-input-lag)
-  * [Instant Load Times](#instant-load-times)
-  * [Linux and Steam Deck Support](#linux-and-steam-deck-support)
-* [Planned Features](#planned-features)
-* [FAQ](#faq)
-* [Known Issues](#known-issues)
-* [Building](#building)
-* [Libraries Used and Projects Referenced](#libraries-used-and-projects-referenced)
+1. Download and unpack [upstream v0.2.0](https://github.com/Cellenseres/SSSV_Recomp/releases/tag/v0.2.0). Run the port once, select your US 1.0 ROM, then close the game.
+2. Download [Any Animal](community-addons/packages/sssv_any_animal.nrm?raw=1), [JappaWakka HD Textures](community-addons/packages/jappawakka_sssv.rtz?raw=1), or both. Keep the `.nrm` and `.rtz` files intact. [SHA-256 checksums](community-addons/packages/SHA256SUMS)
+3. Put the files in `~/.config/SSSVRecompiled/mods/` on Linux. If you already use portable mode (`portable.txt` beside the executable), put them in the `mods/` directory beside the executable. Create the directory if needed.
+4. Launch the port, open **Mods**, enable the add-ons you want, and start a level. You can disable either add-on from the same menu.
 
-## System Requirements
-A GPU supporting Direct3D 12.0 (Shader Model 6), Vulkan 1.2, or Metal Argument Buffers Tier 2 support is required to run this project. The oldest GPUs that should be supported for each vendor are:
-* GeForce GT 630
-* Radeon HD 7750 (the one from 2012, not to be confused with the RX 7000 series) and newer
-* Intel HD 510 (Skylake)
-* A Mac with Apple Silicon or an Intel 7th Gen CPU with MacOS 13.0+
+## Use Any Animal
 
-On x86-64 PCs, a CPU supporting the SSE4.1 instruction set is also required (Intel Core 2 Penryn series or AMD Bulldozer and newer). ARM64 builds will work on any ARM64 CPU.
+| Input | Action |
+| --- | --- |
+| **Start** during a level | Open the animal selector |
+| **Up / Down** | Move through the list |
+| **Left / Right** | Change pages |
+| **A** | Transform into the selected animal |
+| **Start** in the selector | Resume play |
+| **B** in the selector | Open the original pause menu |
+| **L** in the original pause menu | Reopen the animal selector |
 
-If you have issues with crashes on startup, make sure your graphics drivers are fully up to date. 
+Normal hazards still apply, so fish still need water. Racing Hippo uses the regular hippo model and keeps its racing stats and abilities. Every animal’s actions have yet to be tested in every level.
 
-## Features
+## What the texture pack changes
 
-#### Plug and Play
-Simply provide your copy of the North American 1.0 version of the game in the main menu and start playing! This project will automatically load assets from the provided copy, so there is no need to go through a separate extraction step or build the game yourself.
+The RT64 conversion covers 189 of the original pack’s 194 replacement images and adds DDS mipmaps. Textures outside that coverage retain their original resolution. The conversion retains the original pack’s [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/). The RTZ includes credits and a description of the conversion changes. [Original pack by JappaWakka](https://github.com/JappaWakka/n64-SS_SiliconValley-TexturePack/tree/23dff46fea181e4209b36b21fb2189ed32a9de8a)
 
-#### Faithful Audio
-Music and sounds are perfectly faithful to the original N64 version of the game, with all audio processing intact and no popping or stuttering. Scenes that synchronize audio to visuals have their timings corrected to ensure they remain synchronized as they did on original hardware.
+## Troubleshooting and source
 
-#### Easy-to-Use Menus
-Gameplay settings, graphics settings, input mappings, and audio settings can all be configured with the in-game config menu. The menus can all be used with mouse, controller, or keyboard for maximum convenience.
+If you hit a crash, disable one add-on at a time to see when it occurs. For a report, note the level, selected animal, action, and enabled add-ons. The [build and troubleshooting guide](community-addons/README.md) includes source revisions, rebuild commands, and how to capture a log.
 
-#### High Framerate Support
-Play at any framerate you want thanks to functionality provided by RT64! Game objects and terrain, texture scrolling, screen effects, and all HUD elements are all rendered at high framerates. By default, this project is configured to run at your monitor's refresh rate. You can also play at the original framerate of the game if you prefer. **Changing framerate has no effect on gameplay.**
-
-**Note**: External framerate limiters (such as the NVIDIA Control Panel) are known to potentially cause problems, so if you notice any stuttering then turn them off and use the manual framerate slider in the in-game graphics menu instead.
-
-
-#### Low Input Lag
-This project has been optimized to have as little input lag as possible, making the game feel more responsive than ever!
-
-#### Instant Load Times
-Saving and loading files, going from place to place, and pausing all happen in the blink of an eye thanks to the game running natively on modern hardware.
-
-#### Linux and Steam Deck Support
-A Linux binary as well as a Flatpak is available for playing on most up-to-date distros, including on the Steam Deck.
-
-To play on Steam Deck, extract the Linux build onto your deck. Then, in desktop mode, right click the SSSVRecompiled executable file and select "Add to Steam". From there, you can return to Gaming mode and configure the controls as needed.
-
-## Added Features
-* Widescreen Support
-
-## Planned Features
-* Bugfixes regarding visual glitches
-* Ray Tracing via RT64
-
-## FAQ
-
-#### What is static recompilation?
-Static recompilation is the process of automatically translating an application from one platform to another. For more details, check out the full description of how this project's recompilation works here: [N64: Recompiled](https://github.com/Mr-Wiseguy/N64Recomp).
-
-#### How is this related to the decompilation project?
-Unlike N64 ports in the past, this project is not based on the source code provided by a decompilation of the game. This is because static recompilation bypasses the need for decompiled source code when making a port, allowing ports to be made **without source code**. However, the reverse engineering work done by the decompilation team was invaluable for providing some of the enhancements featured in this project. For this reason, the project uses headers and some functions from the decompilation project in order to make modifications to the game. Many thanks to the decompilation team for all of the hard work they've done.
-
-#### Where is the savefile stored?
-- Windows: `%LOCALAPPDATA%\SSSVRecompiled\saves`
-- Linux: `~/.config/SSSVRecompiled/saves`
-- macOS: `~/Library/Application Support/SSSVRecompiled/saves`
-
-#### How do I choose a different ROM?
-**You don't.** This project is **only** a port of Space Station Silicon Valley, and it will only accept one specific ROM: the US 1.0 version of the N64 release of Space Station Silicon Valley. ROMs in formats other than .z64 will be automatically converted, as long as it is the correct ROM. **This is not an emulator, and it cannot run any arbitrary ROM.**
-
-Instead, you can change the game by installing mods. See the [mod support](#mod-support) section for details.
-
-#### Can you run this project as a portable application?
-Yes, if you place a file named `portable.txt` in the same folder as the executable then this project will run in portable mode. In portable mode, the save files, config files, and mods are placed in the same folder as the executable.
-
-## Known Issues
-* Overlays such as MSI Afterburner and other software such as Wallpaper Engine can cause performance issues with this project that prevent the game from rendering correctly. Disabling such software is recommended.
-
-## Building
-Building is not required to play this project, as prebuilt binaries (which do not contain game assets) can be found in the Releases section. Instructions on how to build this project can be found in the [BUILDING.md](BUILDING.md) file.
-
-## Libraries Used and Projects Referenced
-* [N64Recomp](https://github.com/N64Recomp/N64Recomp) for statically recompiling the game's code to run natively
-* [RT64](https://github.com/rt64/rt64) as the project's rendering engine (via our fork with added S2DEX support, which Space Station Silicon Valley uses frequently for sprite/background rendering)
-* [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) for replacing the original N64 runtime libraries and providing mod support
-* [RecompFrontend](https://github.com/N64Recomp/RecompFrontend) for menus and input handling
-* Space Station Silicon Valley decompilation project for headers and some function definitions, used for making patches or some enhancements
-
-#### What are F3DEX and S2DEX?
-F3DEX is a Fast3D "extended" RSP microcode/GBI used for the game's 3D display lists.  
-S2DEX is a sprite/background-focused RSP microcode/GBI designed for 2D rendering (sprites and BG operations). Space Station Silicon Valley uses S2DEX frequently, so we maintain a custom RT64 fork that adds S2DEX support.
+This fork builds on [Space Station Silicon Valley: Recompiled by Cellenseres and contributors](https://github.com/Cellenseres/SSSV_Recomp). See the [upstream README](https://github.com/Cellenseres/SSSV_Recomp/blob/a4dbfe40e205bd804c76db62227e94f6d5858a9b/README.md) for the base port’s features and system requirements.
