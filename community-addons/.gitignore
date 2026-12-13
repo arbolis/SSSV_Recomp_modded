@@ -1,0 +1,10 @@
+/vendor/
+/animal-selector/build/
+/tools/RecompModTool
+/tools/*.so
+/texture-conversion/*
+!/texture-conversion/matching-report.json
+*.z64
+*.n64
+*.v64
+__pycache__/

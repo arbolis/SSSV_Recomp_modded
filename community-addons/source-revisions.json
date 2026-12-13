@@ -1,0 +1,30 @@
+{
+  "texturepack": {
+    "url": "https://github.com/JappaWakka/n64-SS_SiliconValley-TexturePack.git",
+    "commit": "23dff46fea181e4209b36b21fb2189ed32a9de8a"
+  },
+  "SSSV_Recomp": {
+    "url": "https://github.com/Cellenseres/SSSV_Recomp.git",
+    "commit": "a4dbfe40e205bd804c76db62227e94f6d5858a9b"
+  },
+  "sssv": {
+    "url": "https://github.com/mkst/sssv.git",
+    "commit": "a133dc0687730d54e67379c1a05aac3425af9d60"
+  },
+  "SSSVRecompSyms": {
+    "url": "https://github.com/Cellenseres/SSSVRecompSyms.git",
+    "commit": "4334fb5bf4e3f1d7ce40cbd0e94f7753c2b9fc93"
+  },
+  "MMRecompModTemplate": {
+    "url": "https://github.com/Zelda64Recomp/MMRecompModTemplate.git",
+    "commit": "0c3e82c919dc16993ccc32f1dacb8b74ad19f8ac"
+  },
+  "N64Recomp": {
+    "url": "https://github.com/N64Recomp/N64Recomp.git",
+    "commit": "598ce2080004a5672d604dceadbda436045307b7"
+  },
+  "rt64": {
+    "url": "https://github.com/rt64/rt64.git",
+    "commit": "d9817c68ffd7328cd0af383af124971489366e18"
+  }
+}

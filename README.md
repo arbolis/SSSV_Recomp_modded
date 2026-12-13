@@ -1,4 +1,6 @@
 # Space Station Silicon Valley: Recompiled
+
+This branch adds an in-game animal selector and an optional RT64 conversion of JappaWakka’s HD texture pack. See the [add-on installation and build guide](community-addons/README.md).
 Space Station Silicon Valley: Recompiled is a project that uses [N64: Recompiled](https://github.com/N64Recomp/N64Recomp) to **statically recompile** Space Station Silicon Valley into a native port with many new features, enhancements, and extensive mod support. This project uses [RT64](https://github.com/rt64/rt64) as the rendering engine to provide graphical enhancements.
 
 ### Check out the latest release in this repository's Releases section.

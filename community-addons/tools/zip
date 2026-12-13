@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Small ZIP writer for RecompModTool on systems without Info-ZIP."""
+from pathlib import Path
+import sys
+import zipfile
+
+arguments = sys.argv[1:]
+flags = [a for a in arguments if a.startswith("-")]
+files = [a for a in arguments if not a.startswith("-")]
+if any(flag not in {"-j", "-q", "-T", "-9", "-MM"} for flag in flags) or len(files) < 2:
+    raise SystemExit("This local zip helper only supports RecompModTool's -j -q -T invocation.")
+with zipfile.ZipFile(files[0], "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    for filename in files[1:]:
+        archive.write(filename, Path(filename).name)
+with zipfile.ZipFile(files[0]) as archive:
+    if archive.testzip():
+        raise SystemExit("ZIP verification failed")

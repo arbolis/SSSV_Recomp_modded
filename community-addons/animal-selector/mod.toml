@@ -1,0 +1,18 @@
+[manifest]
+id = "sssv_any_animal"
+version = "1.0.0"
+display_name = "Any Animal - Pause Selector"
+description = "Press Start during a level to choose any animal. Up/Down selects, Left/Right changes page, A transforms, Start resumes, and B returns to the original pause menu. Press L in the original pause menu to reopen the selector. Includes cross-biome graphics and tail loading. Fish still need water and normal hazards still apply."
+short_description = "Choose any animal from the Start menu."
+authors = ["Local custom mod"]
+game_id = "sssv"
+# The official v0.2.0 Linux archive embeds a "0.1.2" runtime version string.
+# Compatibility is validated against that archive's executable and symbols.
+minimum_recomp_version = "0.1.2"
+
+[inputs]
+elf_path = "build/mod.elf"
+mod_filename = "sssv_any_animal"
+func_reference_syms_file = "../vendor/SSSVRecompSyms/sssv.us.syms.toml"
+data_reference_syms_files = ["../vendor/SSSVRecompSyms/sssv.us.datasyms.toml"]
+additional_files = []
